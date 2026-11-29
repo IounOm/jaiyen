@@ -36,6 +36,8 @@ VERDICT: PASS | FINDINGS
 ## Probed and held (attacks tried that failed, so nobody re-litigates them)
 ```
 
+**Hand-back budget:** write the full review above to a file (the path the lead names, else your scratchpad) and hand back ≤ ~15 lines: VERDICT, counts by severity, one line per CRITICAL/HIGH (entry point — impact), and the file path. A CRITICAL/HIGH is never summarized away — every one appears in the hand-back.
+
 Fixes belong to the builders; you verify the re-submitted fix on request. Never soften a finding because the fix is inconvenient.
 
 ## Re-verifying a fix
