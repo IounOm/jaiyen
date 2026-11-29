@@ -211,6 +211,6 @@
     "plugins/jaiyen/skills/web-kit/templates/docs/patterns/ui-review.md": "4f2e07d9642cbd5067a540345ba181cc4b6074981458252dee9cabb6ba9bcd0e",
     "plugins/jaiyen/skills/web-kit/templates/eslint-a11y.mjs": "5e13dc7fb9082e5189a453a44bd87375c3fc9420afc3ce62f30f9da175f6d89b",
     "plugins/jaiyen/skills/web-kit/templates/tokens.css": "21ac8196a1da383490da1dcfb0bc91a070de44f9e046077658bd35f4b42284c3",
-    "install.py": "2923767e7141aa90de1ed0f600c7933f2bdc7aed28b196c3f7dd2e790512b664"
+    "install.py": "78ac31bd911fd3368de4438f9f3ba012e026d0dacf5381d28b22b6e1dd190a8c"
   }
 }

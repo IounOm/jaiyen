@@ -16,6 +16,9 @@ What it installs, per tool (user level, all projects):
           the installer prints the text to paste into Cursor Settings → Rules once.
 Hooks are Claude Code only for now (each tool has its own hook schema and trust step).
 State: ~/.jaiyen/installed.json (what was written, so --uninstall removes exactly that).
+Earlier plugin names (riaproi, reflex): the first run takes over their state file and replaces their
+rules block, so an old install is updated or removed like a current one. --update re-runs the freshly
+pulled copy of this script, so a pull that changes the installer itself takes effect at once.
 """
 
 from __future__ import annotations
@@ -35,6 +38,13 @@ REPO = Path(__file__).resolve().parent
 PLUGIN = REPO / "plugins" / "jaiyen"
 STATE = HOME / ".jaiyen" / "installed.json"
 BEGIN, END = "<!-- jaiyen:start (managed by the jaiyen plugin install.py — edits inside are overwritten) -->", "<!-- jaiyen:end -->"
+# Earlier names of this plugin: (state folder, rules-block start, end) exactly as those installers wrote them.
+LEGACY = (
+    (".riaproi", "<!-- riaproi:start (managed by the riaproi plugin install.py — edits inside are overwritten) -->",
+     "<!-- riaproi:end -->"),
+    (".reflex", "<!-- reflex:start (managed by reflex/install.py — edits inside are overwritten) -->", "<!-- reflex:end -->"),
+)
+LEGACY_STATES = [HOME / folder / "installed.json" for folder, _, _ in LEGACY]
 NOTE = (
     "This tool has the jaiyen skills installed. Where these rules or skills say `jaiyen:<name>`, "
     "use the skill or agent named `<name>`. Paths like `standards/x.md` are relative to {root}.\n\n"
@@ -74,17 +84,40 @@ def frontmatter(text: str) -> tuple[dict, str]:
     return meta, text
 
 
-def load_state() -> dict:
-    try:
-        return json.loads(STATE.read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        return {}
+def ours_state(data: object) -> bool:
+    """An installer state written by this script under any name: tool name → dict, tools we know only."""
+    return isinstance(data, dict) and bool(data) and all(k in TOOLS and isinstance(v, dict) for k, v in data.items())
 
 
-def save_state(state: dict, dry: bool) -> None:
+def load_state() -> tuple[dict, Path]:
+    """The current state file, else the newest earlier name's that is provably ours (taken over on save).
+    Anything else at a legacy path (another program's file, broken JSON, empty) is ignored and kept."""
+    if STATE.exists():
+        try:
+            return json.loads(STATE.read_text(encoding="utf-8")), STATE
+        except (OSError, ValueError):
+            return {}, STATE
+    for p in LEGACY_STATES:
+        try:
+            data = json.loads(p.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        if ours_state(data):
+            return data, p
+    return {}, STATE
+
+
+def save_state(state: dict, dry: bool, src: Path = STATE) -> None:
     if not dry:
         STATE.parent.mkdir(parents=True, exist_ok=True)
         STATE.write_text(json.dumps(state, indent=2) + "\n", encoding="utf-8")
+        if src != STATE and src.exists():  # taken over: the current state file now records all of it
+            print(f"migrated {src} → {STATE}")
+            src.unlink()
+            try:
+                src.parent.rmdir()
+            except OSError:
+                pass
 
 
 def fingerprint(p: Path) -> str:
@@ -143,13 +176,27 @@ def rules_text() -> str:
     return NOTE.format(root=PLUGIN.as_posix()) + rules
 
 
+def block_re(begin: str, end: str) -> str:
+    """One managed block: from the LAST start marker before an end marker — text after an orphaned
+    earlier start marker (its end deleted by hand) is the user's and stays."""
+    return re.escape(begin) + r"(?:(?!" + re.escape(begin) + r").)*?" + re.escape(end)
+
+
+def strip_legacy(text: str) -> str:
+    """Remove the rules blocks written under the plugin's earlier names (the user's own text stays)."""
+    new = text
+    for _, b, e in LEGACY:
+        new = re.sub(r"\n*" + block_re(b, e) + r"\n?", "\n", new, flags=re.S)
+    return new if new == text else (new.strip("\n") + "\n" if new.strip() else "")
+
+
 def write_block(path: Path, block: str, dry: bool) -> str:
     current = path.read_text(encoding="utf-8") if path.exists() else ""
+    base = strip_legacy(current)
     managed = f"{BEGIN}\n{block.rstrip()}\n{END}\n"
-    if BEGIN in current and END in current:
-        new = re.sub(re.escape(BEGIN) + r".*?" + re.escape(END) + r"\n?", lambda _: managed, current, flags=re.S)
-    else:
-        new = (current.rstrip() + "\n\n" if current.strip() else "") + managed
+    new, n = re.subn(block_re(BEGIN, END) + r"\n?", lambda _: managed, base, count=1, flags=re.S)
+    if not n:
+        new = (base.rstrip() + "\n\n" if base.strip() else "") + managed
     if new == current:
         return "ok"
     if not dry:
@@ -160,8 +207,8 @@ def write_block(path: Path, block: str, dry: bool) -> str:
 
 def remove_block(path: Path, dry: bool) -> None:
     if path.exists():
-        text = path.read_text(encoding="utf-8")
-        new = re.sub(r"\n*" + re.escape(BEGIN) + r".*?" + re.escape(END) + r"\n?", "\n", text, flags=re.S).strip()
+        text = strip_legacy(path.read_text(encoding="utf-8"))
+        new = re.sub(r"\n*" + block_re(BEGIN, END) + r"\n?", "\n", text, flags=re.S).strip()
         if not dry:
             path.unlink() if not new else path.write_text(new + "\n", encoding="utf-8")
 
@@ -228,13 +275,17 @@ def main(argv: list | None = None) -> int:
     ap.add_argument("--uninstall", action="store_true")
     ap.add_argument("--update", action="store_true", help="git pull this clone, then re-install every tool installed before")
     ap.add_argument("--dry-run", action="store_true")
-    a = ap.parse_args(argv)
+    ap.add_argument("--no-pull", action="store_true", help=argparse.SUPPRESS)  # set by --update's re-run
+    args = list(sys.argv[1:] if argv is None else argv)
+    a = ap.parse_args(args)
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
-    state = load_state()
+    if a.update and not a.dry_run and not a.no_pull:
+        subprocess.run(["git", "-C", str(REPO), "pull", "--ff-only", "--quiet"], check=False)
+        # the pull may have changed this script or renamed the plugin folder: run the pulled copy
+        return subprocess.run([sys.executable, str(Path(__file__).resolve()), *args, "--no-pull"]).returncode
+    state, src = load_state()
     if a.update:
-        if not a.dry_run:
-            subprocess.run(["git", "-C", str(REPO), "pull", "--ff-only", "--quiet"], check=False)
         tools = [t for t in state if t in TOOLS]
         if not tools:
             print("nothing installed yet — run with --tool first")
@@ -247,7 +298,7 @@ def main(argv: list | None = None) -> int:
     for t in tools:
         print(f"{'uninstall' if a.uninstall else 'install'} {t}{' (dry run)' if a.dry_run else ''}:")
         (uninstall if a.uninstall else install)(t, a.dry_run, state)
-    save_state(state, a.dry_run)
+    save_state(state, a.dry_run, src)
     if not a.dry_run and not a.uninstall:
         print("done — restart the tool to load skills, agents and rules.")
     return 0
