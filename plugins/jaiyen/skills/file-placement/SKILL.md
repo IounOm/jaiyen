@@ -25,8 +25,15 @@ private memory), so the next session finds it.
   case, language.
 - Dates as `YYYY-MM-DD` unless the standard says otherwise; the document's own date, else the day
   it was received — not "today" by default.
+- No standard and no siblings to copy → `YYYY-MM-DD-<kind>-<detail>.<ext>`: lowercase ASCII kebab, no
+  spaces; `<kind>` = what it is (`invoice`, `quote`, `sketch`, `site-photo`, `chat`), `<detail>` = what
+  tells two apart (document number, `-1`/`-2`, a short descriptor). Files about one record share a
+  folder named `<record-id>-<slug>` with a short README linking the live record.
 - **Never overwrite a file that was already sent or shared.** A re-issue gets the new date; a
   second version on the same day gets `-rev2`, `-rev3`.
+- **Images are `.jpg`; only real transparency is `.png`.** Check the alpha channel, not the
+  extension: convert webp / HEIC / an opaque PNG screenshot to `.jpg` (flatten onto white), rename
+  `.jpeg` → `.jpg`. Documents keep their format (PDF stays PDF).
 
 ## 3 · Write, then clean up
 
