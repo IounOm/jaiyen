@@ -13,8 +13,8 @@ framework or i18n library).
 
 **Machine gate first.** If the repo lints with `i18next/no-literal-string` (web-kit
 `templates/eslint-gates.mjs`) and checks key parity mechanically — `i18n-check` for JSON
-locales (`i18n-check -s <base> -l <dir> -f next-intl|i18next`), or a typed dictionary where each
-locale is declared `satisfies` / `: typeof <base>` so the compiler fails on a missing key — run
+locales (`i18n-check -s en -l messages -f next-intl` (adapt source locale, folder, format)), or a typed dictionary where each
+locale is declared `satisfies` / `: typeof en` (the base locale) so the compiler fails on a missing key — run
 `bun run verify` and use the steps below only for what the tools cannot judge: whether a string
 is user-facing, translation quality, the policy in §4–5. No gate in the repo yet → follow every
 step and propose adding the template.
