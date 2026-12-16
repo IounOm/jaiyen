@@ -31,6 +31,9 @@
 
 - Loading, empty, error and permission-denied states exist and use the shared components.
 - Destructive actions confirm; forms keep input after a server error.
+- Messages never move controls: trigger every error / hint state once and look. A field and its
+  button share one row; the label sits above it and the message below it (skill `jaiyen:ui-ux-pro-max`
+  § Overrides).
 
 ## 5. Performance (public pages)
 

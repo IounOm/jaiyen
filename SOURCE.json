@@ -29,7 +29,7 @@
     "plugins/jaiyen/standards/readme-and-diagram-standard.md": "14d7ac97a4f2d4a4c98f0526cade776c95df562d69786188253b27c3550f6edf",
     "plugins/jaiyen/standards/git-worktree-parallel-sessions.md": "aa27e60de81614ca9786757fabceda75e4c00adf81b955ae21d39723be8af000",
     "plugins/jaiyen/skills/ui-ux-pro-max/LICENSE": "738f69dfa83db5c347c678fb9d90e560877059f0de93a327c39001bff92dc014",
-    "plugins/jaiyen/skills/ui-ux-pro-max/SKILL.md": "19825689da17e91a8bd8325596d036b0f6e13d6e6e6cc15704c1b104d5b0fb8c",
+    "plugins/jaiyen/skills/ui-ux-pro-max/SKILL.md": "00d1f7f9406c5d7b0969f200e4bfb1f315c96b9a72486e72f09b7b484f083834",
     "plugins/jaiyen/skills/ui-ux-pro-max/data/app-interface.csv": "331e7cf2c0b222d80c566c5f255c63cb339f65bfd02e471a720f28e4864a9f08",
     "plugins/jaiyen/skills/ui-ux-pro-max/data/catalog-summary.json": "5958a771e0358ec494b2eadceddd7e6d153ebf964f7a87dc80790c58ba50bda0",
     "plugins/jaiyen/skills/ui-ux-pro-max/data/charts.csv": "80045f5793cbeca3b1373831851c992444a38967960cbba900c1472f1420e978",
@@ -208,7 +208,7 @@
     "plugins/jaiyen/skills/web-kit/templates/.mcp.json": "217c70083a4e2f24057476131a4dcff53f6b6f1e2da4212221f9f780cd150378",
     "plugins/jaiyen/skills/web-kit/templates/README.md": "ffcd2cd98e74f0e3b36d0470f89d777ed66b71e7ad7d0f37b0d010fbf264a8b0",
     "plugins/jaiyen/skills/web-kit/templates/a11y.test.tsx": "d40a50721003944496d8531ff5aa699d12fab61e0f82368d4934c077a4087945",
-    "plugins/jaiyen/skills/web-kit/templates/docs/patterns/ui-review.md": "4f2e07d9642cbd5067a540345ba181cc4b6074981458252dee9cabb6ba9bcd0e",
+    "plugins/jaiyen/skills/web-kit/templates/docs/patterns/ui-review.md": "0fd7ef0d11ba7712bdf4277aae12b1ed08ecf86a270c67e522279c326369db6f",
     "plugins/jaiyen/skills/web-kit/templates/eslint-a11y.mjs": "5e13dc7fb9082e5189a453a44bd87375c3fc9420afc3ce62f30f9da175f6d89b",
     "plugins/jaiyen/skills/web-kit/templates/tokens.css": "21ac8196a1da383490da1dcfb0bc91a070de44f9e046077658bd35f4b42284c3",
     "install.py": "78ac31bd911fd3368de4438f9f3ba012e026d0dacf5381d28b22b6e1dd190a8c"
