@@ -10,6 +10,9 @@ assume a fixed toolchain. Detect first, then run only what exists, in order, and
 report each result. The goal: catch type/lint/test/build/runtime breakage before a
 commit, in any repo, regardless of stack.
 
+In a repo with `lefthook.yml` (web-kit template) this same gate runs on every `git push` from
+any tool or terminal; still run it here before committing so failures surface early.
+
 ## 1. Locate the package to verify
 - Default to the directory where the changes were made.
 - **Monorepo:** the per-package gate (inside the workspace package that changed — a

@@ -1,0 +1,14 @@
+# Git hooks (web-kit, see README.md) — the verify gate runs on every push from any tool or terminal.
+# bun add -d lefthook   (its postinstall runs `lefthook install`; a repo that already sets
+# core.hooksPath must move its existing hooks here first, e.g. a push guard for the prod branch)
+pre-commit:
+  jobs:
+    - name: format
+      glob: "*.{js,jsx,ts,tsx,mjs,cjs,json,css,md,yml,yaml}"
+      run: bunx prettier --check {staged_files}
+
+pre-push:
+  jobs:
+    - name: verify
+      # one script runs typecheck · lint (incl. eslint-gates) · test · build · i18n parity
+      run: bun run verify

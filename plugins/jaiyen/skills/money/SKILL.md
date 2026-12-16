@@ -12,6 +12,10 @@ money helper**, rounded Half-Up to 2 decimals, with the currency symbol owned by
 helper. Canonical spec: **[money-rounding-standard](../../standards/money-rounding-standard.md)** (§gate rules); per-repo code
 detail lives in the repo (e.g. `src/lib/money.ts` + `docs/money-standard.md`).
 
+**Machine gate first.** If the repo's ESLint has the `no-restricted-syntax` money rule from
+web-kit `templates/eslint-gates.mjs` (`toFixed` / `toLocaleString` banned outside the helper),
+that replaces the first grep in §3; the rules in §2 and the remaining checks stay.
+
 ## 0. Does this gate apply? (scope first)
 
 - **YES** — any **fiat / accounting / tax** money: prices, totals, VAT, withholding,

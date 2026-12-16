@@ -20,6 +20,8 @@ overwrite an existing file: merge by hand and report what you merged.
 | `.mcp.json` | shadcn MCP (runs a locked local devDependency) + Chrome DevTools MCP (`--isolated`, no usage statistics, no CrUX) |
 | `tokens.css` | design tokens: semantic roles, light + dark, `--brand` decorative only |
 | `eslint-a11y.mjs` | jsx-a11y rules for the lint gate |
+| `eslint-gates.mjs` | lint rules for the `jaiyen:i18n-guard`, `jaiyen:design-system` and `jaiyen:money` gates (hardcoded JSX text, unknown/raw-palette classes, `toFixed`/`toLocaleString` outside the money helper) |
+| `lefthook.yml` | git hooks: Prettier on staged files, `bun run verify` before push — the gate runs from any tool or terminal |
 | `a11y.test.tsx` | axe check for components (`vitest-axe`) |
 | `docs/patterns/ui-review.md` | the review every new or changed screen passes before PR |
 

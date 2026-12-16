@@ -11,6 +11,12 @@ by editing a single file. A hardcoded `amber-500` / `#111` / `font-family: Inter
 in a component silently breaks that promise. When a change touches UI, make it use
 tokens. Stack-agnostic — detect the setup first, then act.
 
+**Machine gate first.** If the repo lints with `better-tailwindcss/no-unknown-classes` and the
+theme removes the raw palette (Tailwind v4 `@theme { --color-*: initial; … }`, v3 `theme.colors`
+not `extend`) — web-kit `templates/eslint-gates.mjs` — the lint already rejects raw palette
+classes; run `bun run verify` and use the steps below for inline styles, fonts and missing
+roles. No gate yet → the grep in §3 is the check, and propose adding the template.
+
 ## 0. Detect the token layer (before touching anything)
 
 - **Where are the tokens?** Find the single source of truth: CSS custom properties
