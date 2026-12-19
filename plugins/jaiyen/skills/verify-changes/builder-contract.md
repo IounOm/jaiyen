@@ -1,4 +1,4 @@
-# Builder contract — binding (feature-lead § Fan-out rules 3). Builder agents and task cards link here; never restate it.
+# Builder contract — binding for any builder subagent (db-postgres, qa-engineer, Superpowers implementers). Agents link here; never restate it.
 
 - Zone: edit only inside it — a change needed outside is reported back, never made. Shared files (i18n JSON, global CSS, registries) → your namespace only, minimal Edit-tool edits, never a whole-file rewrite.
 - Reads/edits: issue independent reads in ONE message (batch); `Read` (never cat/sed) any file you will Edit; no unasserted programmatic string replacement — an edit that matches nothing must fail loudly.

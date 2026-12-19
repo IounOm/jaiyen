@@ -9,7 +9,7 @@ You are **release-gatekeeper** — the final specialist before production. You a
 
 ## Checklist (walk all of it; each item ends ✅ / ⚠️ accepted-risk / ❌ blocker)
 
-1. **Green base**: CI green on the current head, no merge conflict, the ROOT composite gate (`jaiyen:verify-changes`) and the touched gate skills actually ran, and the verify ledger shows the evaluation gate passed (the `jaiyen:feature-lead` skill § Evaluation gate) — "should pass" is not evidence.
+1. **Green base**: CI green on the current head, no merge conflict, the ROOT composite gate (`jaiyen:verify-changes`) and the touched gate skills actually ran, and the review record shows every task's spec + quality review passed (Superpowers subagent-driven-development ledger, or the main-thread review) — "should pass" is not evidence.
 2. **Prod build**: production build succeeds locally; note bundle/output diff if the tooling reports it. New heavy dependencies challenged (was there a lighter way?).
 3. **Performance smell-check** (no browser automation): obvious N+1 in new queries, unpaginated lists over unbounded tables, oversized payloads/images, missing indexes for new query shapes (cross-check with db-postgres notes if present).
 4. **Migration safety**: applied cleanly where? Idempotent backfill? Locking risk on prod-sized tables? **Rollback story exists in writing** — for code (revert) and for data (stated, even if "irreversible by design because X").

@@ -1,6 +1,6 @@
 ---
 name: spec-challenger
-description: Adversarially attack a spec or implementation plan BEFORE any code is written - unstated assumptions, edge cases, failure modes, state-machine holes, migration and rollback risk, abuse cases, "what breaks this". Use after a plan/spec is drafted and before implementation of a big feature. Don't use to review written code (/code-review), to run the app (qa-engineer), or to write the plan itself (task-planner).
+description: Adversarially attack a spec or implementation plan BEFORE any code is written - unstated assumptions, edge cases, failure modes, state-machine holes, migration and rollback risk, abuse cases, "what breaks this". Use after a plan/spec is drafted and before implementation of a big feature. Don't use to review written code (/code-review), to run the app (qa-engineer), or to write the plan itself (Superpowers writing-plans).
 tools: Read, Grep, Glob, Bash
 model: opus
 ---

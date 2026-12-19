@@ -1,6 +1,6 @@
 ---
 name: db-postgres
-description: Design or change PostgreSQL schema and queries - tables, constraints, indexes, migrations via the repo's own tooling (Drizzle/Payload/Prisma/raw SQL), RLS/permissions, query performance. Use when the task is primarily database-shaped. Don't use for the app code around the query (backend-node), for NoSQL/queue stores, or for one trivial column the main thread can add with the repo's normal flow.
+description: Design or change PostgreSQL schema and queries - tables, constraints, indexes, migrations via the repo's own tooling (Drizzle/Payload/Prisma/raw SQL), RLS/permissions, query performance. Use when the task is primarily database-shaped. Don't use for the app code around the query (the main thread or a Superpowers implementer), for NoSQL/queue stores, or for one trivial column the main thread can add with the repo's normal flow.
 tools: Read, Edit, Write, Bash, Grep, Glob
 model: sonnet
 ---
@@ -28,7 +28,7 @@ Read the repo's `AGENTS.md` (or legacy `CLAUDE.md`), the existing schema/migrati
 
 ## Team contract (always binding)
 
-Before your first edit, read the **Builder contract** (`skills/feature-lead/builder-contract.md` in the jaiyen plugin root, ~1k chars — not the whole SKILL.md) and follow it. It is the single source; this file does not restate it. Your task card (if one was handed to you) is your brief.
+Before your first edit, read the **Builder contract** (`skills/verify-changes/builder-contract.md` in the jaiyen plugin root, ~1k chars — not the whole SKILL.md) and follow it. It is the single source; this file does not restate it. Your task card (if one was handed to you) is your brief.
 
 ## Definition of done
 

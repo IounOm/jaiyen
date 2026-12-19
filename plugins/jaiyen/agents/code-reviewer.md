@@ -1,6 +1,6 @@
 ---
 name: code-reviewer
-description: Read-only code review of a diff after a parallel (fan-out) build - logic errors visible in the code, duplication and missed reuse across builders (the dedupe sweep), dead code, render/perf churn, contract/client skew, error mapping. Use in the feature-lead P5 verify wave after any fan-out. Don't use for runtime adversarial behaviour (qa-engineer), exploitability (security-auditor), i18n/token/money checks (gate skills), or a small single-thread diff (/code-review in the main thread).
+description: Read-only code review of a diff after a parallel (fan-out) build - logic errors visible in the code, duplication and missed reuse across builders (the dedupe sweep), dead code, render/perf churn, contract/client skew, error mapping. Use as the final whole-branch reviewer after a subagent-driven (fan-out) build. Don't use for runtime adversarial behaviour (qa-engineer), exploitability (security-auditor), i18n/token/money checks (gate skills), or a small single-thread diff (/code-review in the main thread).
 tools: Read, Grep, Glob, Bash
 model: sonnet
 ---

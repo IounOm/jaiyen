@@ -69,7 +69,7 @@ One line per step, e.g.:
 
 ## Builder inner-loop gate (per package)
 
-Fan-out builders (and any agent iterating inside one package) run ONE per-package gate command, never an ad-hoc chain of greps and pipes. A project-provided script wins; otherwise the lead composes it from the detection above and pastes it into the builder's task card (`jaiyen:feature-lead` § Fan-out rules).
+Fan-out builders (and any agent iterating inside one package) run ONE per-package gate command, never an ad-hoc chain of greps and pipes. A project-provided script wins; otherwise the lead composes it from the detection above and pastes it into the builder's task brief (Superpowers subagent-driven-development).
 
 - **Order:** format-write on the changed files → lint → typecheck → tests. Format/lint caught 0 functional defects in the measured run (one measured run: 38 prettier + 30 eslint runs), so they run ONCE at the end of a change set — fix with `--write`, never a `--check` rerun loop.
 - **Limits:** every step under a timeout (outer `timeout`/`gtimeout`; the runner's per-test timeout, e.g. `bun test --timeout 10000`). A timeout or hang is a FAILURE: diagnose open handles (unresolved promises, un-aborted fetches, live timers) — never rerun an unchanged hanging command.

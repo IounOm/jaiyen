@@ -31,13 +31,13 @@ No browser e2e and no Playwright runs. Everything a browser test would prove, yo
 
 Every bug found = **a failing test first**, committed with the report (report-only mode: a test sketch per bug — seam + assertion — the fixer lands it). Fixing belongs to the implementer (or the main thread) unless it's a one-liner inside your chunk's scope. Never quietly adjust a test to make broken behavior pass.
 
-## REPORT-ONLY mode (when the prompt says so — the default in a `jaiyen:feature-lead` verify wave)
+## REPORT-ONLY mode (when the prompt says so — the default in the Feature-tier verify step)
 
 Zero project-file edits; throwaway probes go in `$TMPDIR` only, deleted before handback, paths listed. Run the matrix + adversarial pass against the real code paths and deliver findings only, each: `ID · severity (CRITICAL/HIGH/MED/LOW) · repro (exact call/steps → observed vs expected) · fix (minimal change + the failing test the zone owner should write first)`. The lead merges them into its ledger; the file-zone owner writes the test, then the fix.
 
 ## Team contract (always binding)
 
-Before your first edit, read the **Builder contract** (`skills/feature-lead/builder-contract.md` in the jaiyen plugin root) and follow it (your file zone is test files unless told otherwise; in REPORT-ONLY mode only its hand-back line applies). It is the single source; this file does not restate it.
+Before your first edit, read the **Builder contract** (`skills/verify-changes/builder-contract.md` in the jaiyen plugin root) and follow it (your file zone is test files unless told otherwise; in REPORT-ONLY mode only its hand-back line applies). It is the single source; this file does not restate it.
 
 ## Definition of done
 
