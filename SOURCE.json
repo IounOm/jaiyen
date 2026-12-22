@@ -19,7 +19,7 @@
     "plugins/jaiyen/agents/release-gatekeeper.md": "6ffe0965974edd24b72c2952708793f33b6214624c2f718afcd93249ee505070",
     "plugins/jaiyen/hooks/git-gate.py": "58e308ff1933fefea5da6c6fdaeb572c4d13c72ac3cc3cd4d194253720c4feae",
     "plugins/jaiyen/hooks/supabase-destructive-guard.py": "837819a1527d31d1ef9863365390d5f68fd95c3f060ba74a008442ecd845e3cd",
-    "plugins/jaiyen/rules/delivery.md": "611941b7e2d6eeb6728b57e381936c1d5791b60267e6b232af14737e66a26f24",
+    "plugins/jaiyen/rules/delivery.md": "3b3c0a789311a369748e93cd84b7f23dccbe17d9c20707c0d000daae0c610b0c",
     "plugins/jaiyen/standards/money-rounding-standard.md": "f82ebfd199e72651d2e8c0fcda2ce063fb7533877fa10876e609673cffe3c67a",
     "plugins/jaiyen/standards/readme-and-diagram-standard.md": "cbefb074ebc0ed01724cd395dbde3b777d9bf53a750e3368a8a4e6f4f9a2bc15",
     "plugins/jaiyen/standards/git-worktree-parallel-sessions.md": "75c7c685c2f6a8b8de9f871b22f3eff948ccefb90d8afe99400b8a58d6126107",
