@@ -39,7 +39,11 @@ git worktree prune                       # เก็บกวาด metadata ค
 
 ## Caveats
 
-- **Branch เดียว checkout ได้ใน worktree เดียว** — git กันเองโดย design (กัน index ชนกัน)
-- Object store + refs + stash **แชร์กัน** ทุก worktree (fetch ครั้งเดียวเห็นหมด) · HEAD/index/untracked files **แยกกัน** ต่อ worktree
+- **Branch เดียว checkout ได้ใน worktree เดียว** — git กันเองโดย design (`git worktree add` ปฏิเสธ default, override ได้ด้วย `--force` — อย่าทำ)
+- Object store + refs (ทุกอย่างใต้ `refs/` ยกเว้น `refs/bisect`, `refs/worktree`, `refs/rewritten`) + stash **แชร์กัน** ทุก worktree (fetch ครั้งเดียวเห็นหมด) · HEAD/index/pseudo-refs/untracked files **แยกกัน** ต่อ worktree · config แชร์ เว้นแต่เปิด `extensions.worktreeConfig`
 - Path ของ worktree ต้องถูก gitignore (`.claude/worktrees/` ถูก ignore อยู่แล้วใน scaffold)
-- Submodule support ยังไม่สมบูรณ์ (repo ในเครื่องนี้ไม่ใช้ submodule — ไม่กระทบ)
+- Submodule support ยังไม่สมบูรณ์ — docs (BUGS) ยังเขียนว่า multiple checkout "still experimental" และไม่แนะนำ checkout superproject หลายชุด (as of git 2.56 docs) · repo ในเครื่องนี้ไม่ใช้ submodule — ไม่กระทบ
+
+## Sources
+
+- git-worktree docs <https://git-scm.com/docs/git-worktree> — branch-lock, REFS (shared vs per-worktree), BUGS

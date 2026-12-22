@@ -36,6 +36,8 @@ Then add one line to the repo `AGENTS.md` rules: UI work follows this skill, and
 | Visual direction for public / marketing pages | `jaiyen:frontend-design` |
 | React / Next.js performance (waterfalls, bundle, re-renders) | `jaiyen:react-best-practices` |
 | Full quality audit of a page (perf, a11y, SEO, best practices) | `jaiyen:web-quality-audit` |
+| Animation / motion review (new motion, "feels off", before a public release) | `jaiyen:review-animations` |
+| Phone feel: input zoom, sticky hover, notch, 100vh, bottom sheets, PWA | `jaiyen:mobile-native` |
 | Focused passes | `jaiyen:web-performance` · `jaiyen:core-web-vitals` · `jaiyen:web-accessibility` · `jaiyen:web-best-practices` · `jaiyen:web-seo` |
 | SEO diagnosis, structured data | `jaiyen:marketing-seo-audit` · `jaiyen:marketing-schema` |
 | Page copy, conversion, analytics plan | `jaiyen:marketing-copywriting` · `jaiyen:marketing-cro` · `jaiyen:marketing-analytics` |
@@ -84,9 +86,10 @@ text below it: the project's tokens, i18n layer and rules always beat a skill's 
 | Search Console | `AminForou/mcp-gsc`, read-only | keep destructive tools off |
 | Payments | the provider's official MCP, test keys only | read `references/ecommerce.md` first |
 | Performance budget in CI | Lighthouse CI on public pages | fail the PR under the budget |
-| Design-quality audit before releasing a public page | `DO_NOT_TRACK=1 npx --yes impeccable@4.11.1 detect --json --viewport 1280x800 <url>` (repeat at `390x844`) | on a deployed or preview URL, never as a CI gate: source scans are blind to TSX/Tailwind. Act on contrast, tiny text and cramped custom components; slop rules (gradient text, halo, kicker, fonts) are advice. Its leading, tracking, straggler and line-length rules assume Latin script and misfire on Thai. Never install its skill or hook, never run `live` |
+| Design-quality audit before releasing a public page | `DO_NOT_TRACK=1 npx --yes impeccable@4.13.16 detect --json --viewport 1280x800 <url>` (repeat at `390x844`) | on a deployed or preview URL, never as a CI gate: source scans are blind to TSX/Tailwind. Act on contrast, tiny text and cramped custom components; slop rules (gradient text, halo, kicker, fonts) are advice. Its leading, tracking, straggler and line-length rules assume Latin script and misfire on Thai. Never install its skill or hook, never run `live` |
 
-Pin every version you add and turn telemetry off where the tool has it.
+Write an exact version for every tool you add (projects upgrade it by PR) and turn telemetry off
+where the tool has it. The versions in this kit are kept current by its maintainer.
 
 ## 5. Topic references
 

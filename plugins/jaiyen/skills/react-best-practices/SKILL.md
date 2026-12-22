@@ -12,7 +12,7 @@ metadata:
 ## Overrides (read first — these win over everything below)
 
 Vendored from `vercel-labs/agent-skills` (commit `1a2c79d`, MIT, see `LICENSE`); local changes
-are this section and dropping the compiled upstream `AGENTS.md` / `README.md`.
+are this section and dropping the compiled upstream guide / `README.md`.
 
 - Prefer Server Components and server actions, with business rules in the project's core /
   service layer. Rules that assume client fetching (`client-swr-dedup`, SWR) or add a dependency
@@ -159,4 +159,4 @@ Each rule file contains:
 
 ## Full Compiled Document
 
-Each rule is expanded in `rules/<rule-name>.md` (the upstream compiled `AGENTS.md` is not vendored).
+Each rule is expanded in `rules/<rule-name>.md` (the upstream compiled guide is not vendored).

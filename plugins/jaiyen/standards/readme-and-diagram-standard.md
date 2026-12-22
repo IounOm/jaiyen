@@ -40,7 +40,7 @@
 
 ### Excalidraw MCP Rules
 - ใช้**เฉพาะภาพร่างภาพรวม** (เช่น ระบบเกม, ภาพรวมสถาปัตยกรรม) — README ยังเป็น Mermaid · state machine, flow ที่แก้บ่อย, pin map ที่ต้องเป๊ะ → Mermaid หรือตาราง
-- ทุก `create_view` ส่ง element ทั้งหมดขึ้น `mcp.excalidraw.com` และเก็บไว้ฝั่ง server แบบ plaintext (ค่าเริ่มต้นในโค้ด 30 วัน, ไม่มี privacy policy ของ MCP) → **ห้ามใช้กับงานบริษัท/ลูกค้า** (ใช้ FigJam แทน) และห้ามมี secret, path ส่วนตัว, ข้อมูลธุรกิจ
+- ทุก `create_view` ส่ง element ทั้งหมดขึ้น `mcp.excalidraw.com` และเก็บไว้ฝั่ง server แบบ plaintext (ค่าเริ่มต้นในโค้ด 30 วัน — `REDIS_TTL_SECONDS` ใน `src/checkpoint-store.ts` ของ excalidraw/excalidraw-mcp; ไม่มี privacy policy ของ MCP) → **ห้ามใช้กับงานบริษัท/ลูกค้า** (ใช้ FigJam แทน) และห้ามมี secret, path ส่วนตัว, ข้อมูลธุรกิจ
 - `export_to_excalidraw` ได้ลิงก์ excalidraw.com ที่เข้ารหัส แต่ใครมีลิงก์ก็เปิดได้และลบไม่ได้ → ถามก่อนทุกครั้ง
 - จะ commit ภาพ → export `.svg` / `.png` เก็บใน `docs/` ไม่ commit ลิงก์
 
@@ -53,3 +53,7 @@
 ### Screenshots and GIF
 - ภาพหน้าจอ dashboard ต้องเป็นตอนมีข้อมูล ถ้ายังไม่มี ให้เว้นตำแหน่งไว้เป็น HTML comment พร้อมบอกชื่อไฟล์ที่ต้องใส่
 - repo สาธารณะ: ห้ามมีชื่อ/โลโก้/ข้อมูลจริงของลูกค้าในภาพ
+
+## Sources
+- GitHub Docs — Creating diagrams (Mermaid ใน code block `mermaid`; GeoJSON/TopoJSON/STL ก็ได้) https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/creating-diagrams
+- excalidraw/excalidraw-mcp source (`src/checkpoint-store.ts` 30-day TTL, `src/mcp-app.tsx` export) https://github.com/excalidraw/excalidraw-mcp

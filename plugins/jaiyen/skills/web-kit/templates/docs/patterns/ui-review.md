@@ -23,7 +23,11 @@
 - `bun run lint` (jsx-a11y) and the axe tests pass.
 - Live check: Chrome DevTools MCP `lighthouse_audit` (accessibility, best practices, SEO for
   public pages) on the changed page; attach the score or the fixed findings to the PR.
-- Motion: every animation respects `prefers-reduced-motion`.
+- Motion: every animation respects `prefers-reduced-motion`; `:hover` effects sit behind
+  `@media (hover: hover)`. New or changed motion: run the `jaiyen:review-animations` skill.
+- Phones: text inputs are 16 px or larger (iOS zooms the page otherwise), full-height layouts use
+  `dvh` / `svh`, nothing sits under the notch (`jaiyen:mobile-native` skill). Check once on a real phone.
+- Closed menus and hidden panels cannot be reached with Tab; icon-only buttons have a name.
 - Public pages before release: run the web-kit design-quality URL audit (impeccable) on mobile
   and desktop; fix contrast and tiny-text findings, treat slop findings as advice.
 
