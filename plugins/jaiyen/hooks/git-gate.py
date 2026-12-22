@@ -3,7 +3,7 @@
 
 It does NOT ask the dev to confirm: the model is expected to RUN the gates itself and, if they
 pass, push without waiting. This only keeps the rules salient. Never blocks (always exit 0).
-Gates: i18n-guard + verify-changes (+ media-lifecycle / design-system / money when relevant).
+Gates: verify-changes (+ i18n-guard / media-lifecycle / design-system / money when relevant).
 Also nudges once per clone when the repo ships a pre-push guard that is not wired up.
 Pure standard library (no jq), so it runs on macOS, Linux and Windows.
 """
@@ -80,13 +80,13 @@ def message(cmd: str) -> str:
         return ""
     if op == "push":
         return (
-            "⚠️ Pushing to GitHub — you must have RUN the gates and seen them pass: i18n-guard + "
-            "verify-changes (+ media-lifecycle / design-system / money if relevant). Docs-only: skip "
+            "⚠️ Pushing to GitHub — you must have RUN the gates and seen them pass: "
+            "verify-changes (+ i18n-guard if UI text changed / media-lifecycle / design-system / money if relevant). Docs-only: skip "
             "code checks. Never push straight to a branch that auto-deploys — branch → PR → CI."
             + BRIDGE + TIER + guard_hint()
         )
     return (
-        "⚠️ Reminder: run i18n-guard + verify-changes (+ money if price/฿ calc or display touched) "
+        "⚠️ Reminder: run verify-changes (+ i18n-guard if UI text changed, + money if price/฿ calc or display touched) "
         "before this reaches GitHub." + BRIDGE + TIER + guard_hint()
     )
 

@@ -5,7 +5,7 @@ The `jaiyen:web-kit` skill explains when and why; this table says where each fil
 
 | File | Copy to | Adapt |
 | --- | --- | --- |
-| `.mcp.json` | repo root | First `bun add -d --exact shadcn@<version>` (the MCP runs that locked local copy, not `npx`, so transitive deps stay in the lockfile). `--cwd` = the folder holding `components.json` (single app: `.`). Keep versions pinned and the telemetry flags; bump deliberately. |
+| `.mcp.json` | repo root | First `bun add -d --exact shadcn@<version>` (the MCP runs that locked local copy, not `npx`, so transitive deps stay in the lockfile). `--cwd` = the folder holding `components.json` (single app: `.`). Take the newest version when you copy, write it exactly in the file, upgrade it later by PR; keep the telemetry flags. |
 | `tokens.css` | the app's global stylesheet (e.g. `src/styles/globals.css`) | Replace the neutral values with the brand; keep the role names. |
 | `eslint-a11y.mjs` | merge into `eslint.config.mjs` | Next.js already ships `jsx-a11y` via `eslint-config-next`; then only add the stricter rules. |
 | `eslint-gates.mjs` | merge into `eslint.config.mjs` | Lint rules for the `jaiyen:i18n-guard`, `jaiyen:design-system` and `jaiyen:money` gates. Set the Tailwind entry CSS (v4) or config (v3) and the money helper path. In an existing repo start rules at `warn`, fix the backlog, then `error`. |
